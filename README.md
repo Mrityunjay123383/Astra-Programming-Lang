@@ -1,10 +1,16 @@
 # Astra
 
-Phase 0 project backup. Download `astra-phase0-backup.tar.xz` to retrieve these original documents:
+Astra is a general-purpose programming language project.
 
-- `SPEC.md`
-- `ARCHITECTURE.md`
-- `DECISIONS.md`
-- `STATUS.md`
+## Phase 0 backup
 
-`CLAUDE.md` is intentionally excluded per the project owner's instruction. No compiler implementation is included in this backup.
+The approved Phase 0 project documents are stored in this repository:
+
+- [SPEC.md](SPEC.md) — language specification and open design decisions
+- [ARCHITECTURE.md](ARCHITECTURE.md) — compiler and runtime architecture
+- [DECISIONS.md](DECISIONS.md) — recorded design decisions
+- [STATUS.md](STATUS.md) — current project status
+
+`CLAUDE.md` is intentionally excluded from this backup, as requested.
+
+No compiler implementation is included in this Phase 0 backup.
