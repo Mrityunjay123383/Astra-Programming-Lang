@@ -6,12 +6,12 @@ Astra is a general-purpose, statically typed programming language project implem
 
 **macOS / Linux**
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ram1234598766-dotcom/astra/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ram1234598766-dotcom/Astra-Programming-Lang/main/install.sh | sh
 ```
 
 **Windows PowerShell**
 ```powershell
-irm https://raw.githubusercontent.com/ram1234598766-dotcom/astra/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/ram1234598766-dotcom/Astra-Programming-Lang/main/install.ps1 | iex
 ```
 
 The installers use per-user directories, verify the downloaded archive against the release's `SHA256SUMS`, and add the install directory to your user PATH. Supported planned release packages are Linux x64, Windows x64, macOS Apple Silicon, and macOS Intel.
@@ -20,7 +20,7 @@ The installers use per-user directories, verify the downloaded archive against t
 
 ## Project status
 
-<badge>Phase 1 — work in progress</badge>
+**Status:** Phase 1 — work in progress
 
 The lexer, diagnostics, syntax AST, and initial parser features are being developed. Current parser work includes `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` / `comptime { ... }` block expressions.
 
