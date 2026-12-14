@@ -3,7 +3,18 @@
 **Current phase:** Phase 1 — lexer, parser, match-pattern, parallel-loop, named-scope, unsafe-expression, and comptime-expression foundations (unverified)
 **Phase 0 approval:** Approved by the project owner on 2026-12-14
 **Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, match patterns, tuple-producing parallel expressions, bounded/unbounded parallel loops, named scope statements, unsafe block expressions, and comptime block expressions have been authored; compilation and tests have not been run.
-**GitHub backup:** Phase 0 documents are backed up in `ram1234598766-dotcom/Astra-Programming-Lang`; `CLAUDE.md` is intentionally excluded.
+**GitHub backup:** Phase 0 documents and Phase 1 WIP snapshots/patches are backed up in `ram1234598766-dotcom/Astra-Programming-Lang`; `CLAUDE.md` is intentionally excluded. The existing repository remains public.
+
+## Repository publishing setup
+
+- [x] Keep the existing public repository `ram1234598766-dotcom/Astra-Programming-Lang` (owner-approved 2026-12-14).
+- [x] Add the MIT License (owner-approved 2026-12-14).
+- [x] Add `CHANGELOG.md`.
+- [x] Add `.gitignore` rules for Rust outputs, local environment files, and credential/key files.
+- [x] Add per-user `install.sh` and `install.ps1` scripts that verify the `SHA256SUMS` release manifest before installing.
+- [x] Document the requested one-line install commands at the top of README.
+- [ ] Publish release archives and test installation on all target platforms; no release exists yet.
+- [ ] Add and run the release workflow once the project has a buildable, testable workspace.
 
 ## Phase 0
 
@@ -72,6 +83,10 @@ An attempt to reach `static.rust-lang.org` failed because DNS resolution is unav
 - The canonical formatter and fuzzing harness are not implemented yet.
 - No code from Phase 1 has been compiled or run, and no code is represented as release-ready. The parallel and scope parser nodes do not implement runtime concurrency semantics; the unsafe block node is syntax-only and does not execute unsafe operations; the comptime block node does not evaluate code at compile time.
 - The project owner requested that each completed work slice be backed up to GitHub before the next slice begins. Each completed Phase 1 slice is being backed up before proceeding. The main source snapshot and incremental parallel-expression/parallel-for patches are explicitly unverified work in progress until Rust tests can run.
+
+## Release and installer contract
+
+Planned release asset names: `astra-linux-x86_64.tar.gz`, `astra-windows-x86_64.zip`, `astra-macos-aarch64.tar.gz`, and `astra-macos-x86_64.tar.gz`, plus a `SHA256SUMS` file. Installers deliberately fail with a clear message while no release exists. They have not yet been tested against real release assets or on all operating systems.
 
 ## Rule
 
