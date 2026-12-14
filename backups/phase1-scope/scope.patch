@@ -19,7 +19,7 @@
              }));
          }
 +        if self.eat_keyword(Keyword::Scope).is_some() {
-+            let (name, _) = self.expect_identifier("expected a scope name after `scope`")?;
++            let (name, _) = self.expect_identifier("expected a scope name after the scope keyword")?;
 +            let body = self.parse_block()?;
 +            return Some(ParsedStatement::Statement(Statement::Scope {
 +                name,
@@ -36,12 +36,7 @@
      #[test]
 +    fn parses_scope_statement_with_named_handle() {
 +        let result = no_errors(
-+            "fn main() {
-  scope workers {
-    let count = 1
-    workers.close()
-  }
-}",
++            "fn main() {\n  scope workers {\n    let count = 1\n    workers.close()\n  }\n}",
 +        );
 +        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
 +        let Some(Statement::Scope { name, body, .. }) = function.body.statements.first() else {
@@ -76,5 +71,5 @@
 +
 +    #[test]
      fn parses_parallel_task_tuple_with_optional_limit() {
-        let result = no_errors(
-            "fn load(id: Int) { parallel(limit: 4) { fetch_user(id), fetch_orders(id) } }",
+         let result = no_errors(
+             "fn load(id: Int) { parallel(limit: 4) { fetch_user(id), fetch_orders(id) } }",
