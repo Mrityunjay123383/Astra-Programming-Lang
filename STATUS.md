@@ -91,3 +91,15 @@ Planned release asset names: `astra-linux-x86_64.tar.gz`, `astra-windows-x86_64.
 ## Rule
 
 Do not proceed to Phase 2 until the entire Phase 1 gate has been implemented and verified, with real command output, and the project owner has reviewed the Phase 1 report.
+### Repository setup verification (2026-12-14)
+
+- [x] Confirmed the existing repository is public and retained its canonical name, `Astra-Programming-Lang`.
+- [x] Verified the canonical raw GitHub URLs for both installer scripts return their committed contents. The earlier short `/astra` slug redirects on the GitHub API but did not resolve through raw.githubusercontent.com, so README uses the working canonical raw URLs.
+- [x] Ran `sh -n install.sh` successfully in the authoring environment.
+- [x] Exercised the installer's SHA-256 manifest filename lookup with a representative checksum line.
+- [x] Reviewed the new setup files for common credential/token/private-key patterns; no matches were found. This is a targeted text scan, not a substitute for GitHub secret-scanning configuration.
+- [ ] Validate `install.ps1` with PowerShell and run it on Windows; neither `pwsh` nor `powershell` is installed in the authoring environment.
+- [ ] Test actual downloads and installation on Linux x64, Windows x64, macOS Apple Silicon, and macOS Intel after release assets exist.
+- [ ] Add the release workflow once the source is a buildable root Cargo workspace and the phase test gates can run.
+
+The authenticated GitHub connector was used for repository writes because the `gh` CLI is not installed in the authoring environment. No GitHub token was requested or written into project files.
