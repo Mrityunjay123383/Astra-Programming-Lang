@@ -109,11 +109,8 @@ The authenticated GitHub connector was used for repository writes because the `g
 
 - [x] Add a GitHub Actions workflow that reconstructs the match-pattern snapshot and applies the five incremental parser patches in documented order.
 - [x] Verify SHA-256 digests for the source archive and every incremental patch before use.
-- [x] Run `cargo fmt --all`, verify with `cargo fmt --all -- --check`, run `cargo test --workspace`, and scan for common credential patterns before source promotion.
+- [x] Require `cargo fmt --all -- --check`, `cargo test --workspace`, and a targeted scan for common credential patterns before source promotion.
 - [ ] Confirm the first workflow run completes successfully.
 - [ ] Confirm the validated workspace is promoted into the repository root; if any validation step fails, no source promotion commit is made.
 
 The workflow uses a clean Ubuntu runner with the stable Rust toolchain. Its source-promotion step is gated on successful reconstruction, patch application, formatting, tests, and the targeted scan. This validation does not satisfy the full Phase 1 gate by itself.
-
-
-The bootstrap formats the reconstructed source tree before checking formatting. This allows the checked-in snapshot to be normalized by rustfmt while still ensuring that the promoted tree passes the formatting check.
