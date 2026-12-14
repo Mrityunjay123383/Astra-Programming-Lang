@@ -17,9 +17,10 @@ Astra is a general-purpose programming language project implemented in Rust.
 - [Parallel-for patch](backups/phase1-parallel-for/README.md)
 - [Named-scope statement patch](backups/phase1-scope/README.md)
 - [Unsafe-block expression patch](backups/phase1-unsafe-expression/README.md)
+- [Comptime-block expression patch](backups/phase1-comptime-expression/README.md)
 
-The parser currently covers `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` expressions.
+The parser currently covers `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` / `comptime { ... }` block expressions.
 
-**Verification status:** Rust compilation and tests have not been run because Rust/Cargo are unavailable in the authoring container. These are work-in-progress source snapshots, not a working compiler release. Parallel and scope support is syntax/AST only, not runtime concurrency.
+**Verification status:** Rust compilation and tests have not been run because Rust/Cargo are unavailable in the authoring container. These are work-in-progress source snapshots, not a working compiler release. The parser nodes do not implement runtime concurrency, unsafe execution, or compile-time evaluation.
 
 `CLAUDE.md` is intentionally excluded from the project backups.
