@@ -1,7 +1,10 @@
 # Astra
 
-Phase 0 project backup. The archive `astra-phase0-backup.zip` contains the approved Phase 0 documents: `SPEC.md`, `ARCHITECTURE.md`, `DECISIONS.md`, and `STATUS.md`.
+Phase 0 project backup. Download `astra-phase0-backup.tar.xz` to retrieve these original documents:
 
-`CLAUDE.md` is intentionally excluded per the project owner's instruction.
+- `SPEC.md`
+- `ARCHITECTURE.md`
+- `DECISIONS.md`
+- `STATUS.md`
 
-No compiler implementation is included in this backup.
+`CLAUDE.md` is intentionally excluded per the project owner's instruction. No compiler implementation is included in this backup.
