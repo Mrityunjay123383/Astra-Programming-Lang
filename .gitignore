@@ -1,0 +1,39 @@
+# Rust build outputs
+/target/
+**/target/
+
+# Editors
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Temporary files and generated binaries
+*.tmp
+*.temp
+*.log
+*.exe
+*.dll
+*.so
+*.dylib
+*.tar
+*.tar.gz
+*.tar.xz
+*.zip
