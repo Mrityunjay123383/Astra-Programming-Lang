@@ -1,0 +1,133 @@
+--- a/crates/astra-syntax/src/ast.rs
++++ b/crates/astra-syntax/src/ast.rs
+@@ -236,6 +236,11 @@
+         arms: Vec<MatchArm>,
+         span: Span,
+     },
++    Parallel {
++        limit: Option<Box<Expr>>,
++        tasks: Vec<Expr>,
++        span: Span,
++    },
+     Block(Block),
+ }
+ 
+@@ -262,7 +267,8 @@
+             | Self::Propagate { span, .. }
+             | Self::Lambda { span, .. }
+             | Self::If { span, .. }
+-            | Self::Match { span, .. } => *span,
++            | Self::Match { span, .. }
++            | Self::Parallel { span, .. } => *span,
+             Self::Block(block) => block.span,
+         }
+     }
+--- a/crates/astra-syntax/src/parser.rs
++++ b/crates/astra-syntax/src/parser.rs
+@@ -595,6 +595,9 @@
+         if self.at_keyword(Keyword::Match) {
+             return self.parse_match_expression();
+         }
++        if self.at_keyword(Keyword::Parallel) {
++            return self.parse_parallel_expression();
++        }
+         if self.at_punct(Punct::LBrace) {
+             return self.parse_block().map(Expr::Block);
+         }
+@@ -844,6 +847,55 @@
+         })
+     }
+ 
++    fn parse_parallel_expression(&mut self) -> Option<Expr> {
++        let start = self.expect_keyword(Keyword::Parallel)?.span.start;
++        let limit = if self.eat_punct(Punct::LParen).is_some() {
++            self.skip_all_trivia();
++            let (name, name_span) = self.expect_identifier("expected \`limit\` in parallel options")?;
++            if name != "limit" {
++                self.diagnostics.push(
++                    Diagnostic::error("E0112", "the only supported parallel option is \`limit\`", name_span)
++                        .with_help("write \`parallel(limit: 8) { ... }\` or omit the option"),
++                );
++                return None;
++            }
++            self.expect_punct(Punct::Colon, "expected \`:\` after parallel option name")?;
++            self.skip_all_trivia();
++            let value = self.parse_expression(0)?;
++            self.expect_punct(Punct::RParen, "expected \`)\` after parallel limit")?;
++            Some(Box::new(value))
++        } else {
++            None
++        };
++
++        self.expect_punct(Punct::LBrace, "expected \`{\` after \`parallel\` options")?;
++        let mut tasks = Vec::new();
++        loop {
++            self.skip_all_trivia();
++            if self.at_punct(Punct::RBrace) || self.at_eof() {
++                break;
++            }
++            tasks.push(self.parse_expression(0)?);
++            self.skip_all_trivia();
++            let _ = self.eat_punct(Punct::Comma);
++        }
++        let end = self
++            .expect_punct(Punct::RBrace, "expected \`}\` after parallel tasks")?
++            .span
++            .end;
++        if tasks.is_empty() {
++            self.diagnostics.push(
++                Diagnostic::error("E0113", "a parallel expression must contain at least one task", Span::new(start, end))
++                    .with_help("add one or more comma-separated task expressions"),
++            );
++        }
++        Some(Expr::Parallel {
++            limit,
++            tasks,
++            span: Span::new(start, end),
++        })
++    }
++
+     fn parse_pattern(&mut self) -> Option<Pattern> {
+         self.skip_all_trivia();
+         let token = self.bump()?;
+@@ -1352,6 +1404,40 @@
+     }
+ 
+     #[test]
++    fn parses_parallel_task_tuple_with_optional_limit() {
++        let result = no_errors(
++            "fn load(id: Int) { parallel(limit: 4) { fetch_user(id), fetch_orders(id) } }",
++        );
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Expr::Parallel { limit, tasks, .. }) = function.body.tail.as_deref() else {
++            panic!("expected parallel expression")
++        };
++        assert!(matches!(limit.as_deref(), Some(Expr::Integer { value, .. }) if value == "4"));
++        assert_eq!(tasks.len(), 2);
++        assert!(matches!(tasks[0], Expr::Call { .. }));
++        assert!(matches!(tasks[1], Expr::Call { .. }));
++    }
++
++    #[test]
++    fn parses_parallel_tasks_separated_by_newlines() {
++        let result = no_errors(
++            "fn load(id: Int) { parallel {\n  fetch_user(id)\n  fetch_orders(id)\n} }",
++        );
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Expr::Parallel { limit, tasks, .. }) = function.body.tail.as_deref() else {
++            panic!("expected parallel expression")
++        };
++        assert!(limit.is_none());
++        assert_eq!(tasks.len(), 2);
++    }
++
++    #[test]
++    fn reports_empty_parallel_expression() {
++        let result = parse("fn f() { parallel { } }");
++        assert!(result.diagnostics.iter().any(|diagnostic| diagnostic.code == "E0113"));
++    }
++
++    #[test]
+     fn parses_match_enum_variants_bindings_and_guards() {
+         let result = no_errors(
+             "fn area(shape: Shape) { match shape { Circle(r) => r * r, Rect(w, h) if w == h => w * w, Rect(w, h) => w * h } }",
