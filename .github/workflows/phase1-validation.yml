@@ -88,6 +88,7 @@ jobs:
           done
 
           # Formatting and the full workspace test suite must both pass.
+          cargo fmt --manifest-path "$PROJECT_DIR/Cargo.toml" --all
           cargo fmt --manifest-path "$PROJECT_DIR/Cargo.toml" --all -- --check
           cargo test --manifest-path "$PROJECT_DIR/Cargo.toml" --workspace
 

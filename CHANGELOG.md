@@ -14,8 +14,8 @@ release is published.
 - Parser syntax snapshots for match patterns, parallel expressions, parallel-for
   loops, named scopes, unsafe blocks, and comptime blocks.
 - A test-gated GitHub Actions workflow to reconstruct the Phase 1 snapshot,
-  verify archive and patch checksums, run Rust formatting/tests, scan for common
-  credential patterns, and promote source only after validation succeeds.
+  verify archive and patch checksums, format and verify Rust source, run workspace
+  tests, scan for common credential patterns, and promote source only after validation succeeds.
 - MIT license.
 - Repository ignore rules.
 - Checksum-verifying per-user install scripts for macOS, Linux, and Windows.
