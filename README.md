@@ -1,16 +1,18 @@
 # Astra
 
-Astra is a general-purpose programming language project.
+Astra is a general-purpose programming language project implemented in Rust.
 
-## Phase 0 backup
+## Phase 0 — approved design
 
-The approved Phase 0 project documents are stored in this repository:
+- [SPEC.md](SPEC.md) — language specification and design decisions
+- [ARCHITECTURE.md](ARCHITECTURE.md) — compiler architecture
+- [DECISIONS.md](DECISIONS.md) — recorded decisions
+- [STATUS.md](STATUS.md) — current implementation status
 
-- [SPEC.md](SPEC.md) — language specification and open design decisions
-- [ARCHITECTURE.md](ARCHITECTURE.md) — compiler and runtime architecture
-- [DECISIONS.md](DECISIONS.md) — recorded design decisions
-- [STATUS.md](STATUS.md) — current project status
+## Phase 1 — lexer and parser foundations
 
-`CLAUDE.md` is intentionally excluded from this backup, as requested.
+The current Phase 1 source snapshot is backed up under [backups/phase1-source](backups/phase1-source/README.md). Follow its instructions to reconstruct the source archive.
 
-No compiler implementation is included in this Phase 0 backup.
+**Verification status:** source is authored, but Rust compilation and tests have not been run because Rust/Cargo are unavailable in the authoring container.
+
+`CLAUDE.md` is intentionally excluded from the project backups.
