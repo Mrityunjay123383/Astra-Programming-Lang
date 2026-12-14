@@ -1,8 +1,8 @@
 # Astra Project Status
 
-**Current phase:** Phase 1 — lexer, parser, match-pattern, parallel-loop, named-scope, and unsafe-expression foundations (unverified)
+**Current phase:** Phase 1 — lexer, parser, match-pattern, parallel-loop, named-scope, unsafe-expression, and comptime-expression foundations (unverified)
 **Phase 0 approval:** Approved by the project owner on 2026-12-14
-**Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, match patterns, tuple-producing parallel expressions, bounded/unbounded parallel loops, named scope statements, and unsafe block expressions have been authored; compilation and tests have not been run.
+**Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, match patterns, tuple-producing parallel expressions, bounded/unbounded parallel loops, named scope statements, unsafe block expressions, and comptime block expressions have been authored; compilation and tests have not been run.
 **GitHub backup:** Phase 0 documents are backed up in `ram1234598766-dotcom/Astra-Programming-Lang`; `CLAUDE.md` is intentionally excluded.
 
 ## Phase 0
@@ -39,9 +39,10 @@
 - [x] Push the parallel-for parser patch to GitHub and verify it applies cleanly after the parallel-expression patch.
 - [x] Push the named-scope parser patch to GitHub with sequential reconstruction instructions and checksum.
 - [x] Push the unsafe-block expression patch to GitHub with sequential reconstruction instructions and checksum.
+- [x] Push the comptime-block expression patch to GitHub with sequential reconstruction instructions and checksum.
 - [x] Add the missing diagnostic-message arguments at all `expect_keyword` call sites.
 - [ ] Run `cargo test --workspace` and `cargo fmt --check` — blocked because Rust and Cargo are absent in this container.
-- [ ] Complete remaining grammar forms (`comptime`, parenthesized lambdas, and remaining module declarations).
+- [ ] Complete remaining grammar forms (parenthesized lambdas and remaining module declarations).
 - [ ] Implement the canonical formatter and its idempotence tests.
 - [ ] Reach the Phase 1 gate: examples parse, 50+ malformed programs yield clear diagnostics, fuzzing finds no crashes, and formatting is idempotent.
 
@@ -66,10 +67,10 @@ An attempt to reach `static.rust-lang.org` failed because DNS resolution is unav
 
 ## Current limitations
 
-- The Rust code is **not verified**. The 44 tests are authored but have not been executed; no claim is made that the code compiles or passes tests.
+- The Rust code is **not verified**. The 46 tests are authored but have not been executed; no claim is made that the code compiles or passes tests.
 - The initial parser and AST foundation are authored, but the parser does not yet cover the complete EBNF grammar.
 - The canonical formatter and fuzzing harness are not implemented yet.
-- No code from Phase 1 has been compiled or run, and no code is represented as release-ready. The parallel and scope parser nodes do not implement runtime concurrency semantics; the unsafe block node is syntax-only and does not execute unsafe operations.
+- No code from Phase 1 has been compiled or run, and no code is represented as release-ready. The parallel and scope parser nodes do not implement runtime concurrency semantics; the unsafe block node is syntax-only and does not execute unsafe operations; the comptime block node does not evaluate code at compile time.
 - The project owner requested that each completed work slice be backed up to GitHub before the next slice begins. Each completed Phase 1 slice is being backed up before proceeding. The main source snapshot and incremental parallel-expression/parallel-for patches are explicitly unverified work in progress until Rust tests can run.
 
 ## Rule
