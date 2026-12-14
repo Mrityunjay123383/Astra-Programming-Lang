@@ -1,15 +1,41 @@
 # Astra
 
-Astra is a general-purpose programming language project implemented in Rust.
+Astra is a general-purpose, statically typed programming language project implemented in Rust.
 
-## Phase 0 — approved design
+## Install
 
-- [SPEC.md](SPEC.md) — language specification and design decisions
+**macOS / Linux**
+```sh
+curl -fsSL https://raw.githubusercontent.com/ram1234598766-dotcom/astra/main/install.sh | sh
+```
+
+**Windows PowerShell**
+```powershell
+irm https://raw.githubusercontent.com/ram1234598766-dotcom/astra/main/install.ps1 | iex
+```
+
+The installers use per-user directories, verify the downloaded archive against the release's `SHA256SUMS`, and add the install directory to your user PATH. Supported planned release packages are Linux x64, Windows x64, macOS Apple Silicon, and macOS Intel.
+
+**No installable release is published yet.** The commands above will report that no tested release is available until a release is published with the platform archives and checksum manifest. Do not treat the current Phase 1 source snapshots as installable binaries.
+
+## Project status
+
+<badge>Phase 1 — work in progress</badge>
+
+The lexer, diagnostics, syntax AST, and initial parser features are being developed. Current parser work includes `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` / `comptime { ... }` block expressions.
+
+**Verification:** Rust compilation and tests have not yet been run in the authoring environment because Rust/Cargo are unavailable. These are WIP snapshots, not a working compiler release. The parallel and scope parser nodes do not implement runtime concurrency; the unsafe and comptime nodes are syntax-only.
+
+## Design and progress
+
+- [SPEC.md](SPEC.md) — language specification and design
 - [ARCHITECTURE.md](ARCHITECTURE.md) — compiler architecture
 - [DECISIONS.md](DECISIONS.md) — recorded decisions
 - [STATUS.md](STATUS.md) — current implementation status
+- [CHANGELOG.md](CHANGELOG.md) — project changes
+- [LICENSE](LICENSE) — MIT License
 
-## Phase 1 — lexer and parser foundations
+## Phase 1 source backups
 
 - [Initial lexer/parser snapshot](backups/phase1-source/README.md)
 - [Match-pattern parser snapshot](backups/phase1-match-source/README.md)
@@ -19,8 +45,4 @@ Astra is a general-purpose programming language project implemented in Rust.
 - [Unsafe-block expression patch](backups/phase1-unsafe-expression/README.md)
 - [Comptime-block expression patch](backups/phase1-comptime-expression/README.md)
 
-The parser currently covers `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` / `comptime { ... }` block expressions.
-
-**Verification status:** Rust compilation and tests have not been run because Rust/Cargo are unavailable in the authoring container. These are work-in-progress source snapshots, not a working compiler release. The parser nodes do not implement runtime concurrency, unsafe execution, or compile-time evaluation.
-
-`CLAUDE.md` is intentionally excluded from the project backups.
+`CLAUDE.md` is intentionally excluded from backups.
