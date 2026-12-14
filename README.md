@@ -26,6 +26,10 @@ The lexer, diagnostics, syntax AST, and initial parser features are being develo
 
 **Verification:** Rust compilation and tests have not yet been run in the authoring environment because Rust/Cargo are unavailable. These are WIP snapshots, not a working compiler release. The parallel and scope parser nodes do not implement runtime concurrency; the unsafe and comptime nodes are syntax-only.
 
+## Phase 1 validation
+
+The [Phase 1 validation workflow](.github/workflows/phase1-validation.yml) reconstructs the latest checksummed source snapshot, applies its parser patches in order, and runs formatting and workspace tests on a clean Rust runner. It promotes the reconstructed Rust source into the repository root only after all checks and a targeted credential scan pass. A failed check blocks that promotion. This bootstrap validates the current source snapshot; it does not by itself complete the broader Phase 1 gate for grammar coverage, formatter implementation, diagnostic corpus, or fuzzing.
+
 ## Design and progress
 
 - [SPEC.md](SPEC.md) — language specification and design

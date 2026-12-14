@@ -103,3 +103,14 @@ Do not proceed to Phase 2 until the entire Phase 1 gate has been implemented and
 - [ ] Add the release workflow once the source is a buildable root Cargo workspace and the phase test gates can run.
 
 The authenticated GitHub connector was used for repository writes because the `gh` CLI is not installed in the authoring environment. No GitHub token was requested or written into project files.
+
+
+## Automated Phase 1 bootstrap validation
+
+- [x] Add a GitHub Actions workflow that reconstructs the match-pattern snapshot and applies the five incremental parser patches in documented order.
+- [x] Verify SHA-256 digests for the source archive and every incremental patch before use.
+- [x] Require `cargo fmt --all -- --check`, `cargo test --workspace`, and a targeted scan for common credential patterns before source promotion.
+- [ ] Confirm the first workflow run completes successfully.
+- [ ] Confirm the validated workspace is promoted into the repository root; if any validation step fails, no source promotion commit is made.
+
+The workflow uses a clean Ubuntu runner with the stable Rust toolchain. Its source-promotion step is gated on successful reconstruction, patch application, formatting, tests, and the targeted scan. This validation does not satisfy the full Phase 1 gate by itself.
