@@ -1,11 +1,11 @@
 # Astra Language Specification
 
-**Status:** Phase 0 proposal — not approved for implementation  
+**Status:** Phase 0 specification — approved by the project owner on 2026-12-14
 **Specification version:** 0.1-draft  
 **Language release target:** 0.1  
 **Source of truth:** The Astra Master Build Prompt supplied for this project, with the explicit Phase 0 resolutions and proposed clarifications below.
 
-> This document makes the original brief implementable. Decisions that add syntax or settle previously unspecified behaviour are marked **Proposed clarification**. They are not permission to begin compiler implementation. The project owner must approve this document before Phase 1.
+> This document makes the original brief implementable. Decisions that add syntax or settle previously unspecified behaviour are marked **Proposed clarification**. The project owner approved this specification on 2026-12-14, authorizing Phase 1 work. That approval does not imply that later compiler phases or runtime features are implemented.
 
 ## 1. Goals and non-goals
 
@@ -450,7 +450,7 @@ Performance targets from the master prompt are goals, not claims. Results must i
 
 **Recommendation:** Option B. Resolve one compatible version per package-major identity, allow two major versions side by side only with explicit aliases, and record all resolved commits and hashes in the lockfile. Never silently unify types from different major versions.
 
-## 21. Known risks and required clarifications before Phase 1
+## 21. Known risks and required clarifications for later phases
 
 The following items are too consequential to leave implicit:
 
@@ -465,4 +465,4 @@ The following items are too consequential to leave implicit:
 9. The AI module needs provider-neutral interfaces, structured output semantics, and a mock-provider contract before implementation.
 10. The stated speed targets are ambitious and machine-dependent; they need benchmark methodology and published baselines.
 
-No compiler implementation may begin until the owner approves this Phase 0 specification and architecture, as required by the master build prompt.
+Phase 0 approval was recorded on 2026-12-14. Phase 1 syntax work is underway; later phases remain gated by their own acceptance criteria and project-owner review.

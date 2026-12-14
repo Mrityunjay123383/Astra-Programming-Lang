@@ -1,6 +1,6 @@
 # Astra Compiler Architecture
 
-**Status:** Phase 0 proposal — not approved for implementation  
+**Status:** Phase 0 architecture — approved by the project owner on 2026-12-14; Phase 1 syntax foundation locally verified
 **Architecture version:** 0.1-draft  
 **Implementation language:** Rust  
 **Workspace:** Cargo workspace

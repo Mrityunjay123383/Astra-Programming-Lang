@@ -2,51 +2,60 @@
 
 Astra is a general-purpose, statically typed programming language project implemented in Rust.
 
+## Current status
+
+**Phase 1 syntax foundation: locally verified on Windows (2026-12-14).** The root Cargo workspace now contains the diagnostics and syntax crates.
+
+Implemented:
+- UTF-8-safe lexer with byte spans, source positions, comments, whitespace, and newline trivia.
+- Structured diagnostics with Unicode-aware source-column rendering.
+- Typed syntax AST and recursive-descent / Pratt parser.
+- Function, constant, test, record, enum, trait, implementation, import, and external-block declarations.
+- Expressions and statements including typed lambdas, match patterns and guards, loops, parallel expressions, parallel-for, named scopes, unsafe blocks, and comptime blocks.
+- Token-aware canonical formatter with idempotence coverage.
+- Malformed-input and deterministic UTF-8 fuzz-corpus tests.
+
+**Local verification:** cargo fmt --all -- --check, cargo check --workspace, and cargo test --workspace passed on the connected Windows device. The workspace has 55 tests: 4 diagnostics tests and 51 syntax tests.
+
+## Important limitations
+
+This is a syntax/diagnostics foundation, not yet a complete compiler. Name resolution, type checking, typed IR, bytecode, interpreter, LLVM backend, runtime, CLI, package manager, and standard library are not implemented. Parallel, scope, unsafe, and comptime are syntax representations only; they do not provide runtime concurrency, unsafe execution, or compile-time evaluation yet.
+
+The GitHub Actions bootstrap workflow has not yet been confirmed successful; its earlier run was waiting for a hosted runner. Local Windows test results above are independent of that pending CI run.
+
+## Build and test from source
+
+Requirements: Rust 1.85 or newer and Cargo.
+
+~~~powershell
+cargo fmt --all -- --check
+cargo check --workspace
+cargo test --workspace
+~~~
+
 ## Install
 
 **macOS / Linux**
-```sh
+~~~sh
 curl -fsSL https://raw.githubusercontent.com/ram1234598766-dotcom/Astra-Programming-Lang/main/install.sh | sh
-```
+~~~
 
 **Windows PowerShell**
-```powershell
+~~~powershell
 irm https://raw.githubusercontent.com/ram1234598766-dotcom/Astra-Programming-Lang/main/install.ps1 | iex
-```
+~~~
 
-The installers use per-user directories, verify the downloaded archive against the release's `SHA256SUMS`, and add the install directory to your user PATH. Supported planned release packages are Linux x64, Windows x64, macOS Apple Silicon, and macOS Intel.
-
-**No installable release is published yet.** The commands above will report that no tested release is available until a release is published with the platform archives and checksum manifest. Do not treat the current Phase 1 source snapshots as installable binaries.
-
-## Project status
-
-**Status:** Phase 1 — work in progress
-
-The lexer, diagnostics, syntax AST, and initial parser features are being developed. Current parser work includes `match` patterns, tuple-producing `parallel { ... }`, bounded/unbounded `parallel for`, named `scope` statements, and `unsafe { ... }` / `comptime { ... }` block expressions.
-
-**Verification:** Rust compilation and tests have not yet been run in the authoring environment because Rust/Cargo are unavailable. These are WIP snapshots, not a working compiler release. The parallel and scope parser nodes do not implement runtime concurrency; the unsafe and comptime nodes are syntax-only.
-
-## Phase 1 validation
-
-The [Phase 1 validation workflow](.github/workflows/phase1-validation.yml) reconstructs the latest checksummed source snapshot, applies its parser patches in order, and runs formatting and workspace tests on a clean Rust runner. It promotes the reconstructed Rust source into the repository root only after all checks and a targeted credential scan pass. A failed check blocks that promotion. This bootstrap validates the current source snapshot; it does not by itself complete the broader Phase 1 gate for grammar coverage, formatter implementation, diagnostic corpus, or fuzzing.
+**No installable release is published yet.** The installers deliberately report that no tested release is available until platform archives and a SHA256SUMS manifest are published. Do not treat source code as an installable binary.
 
 ## Design and progress
 
-- [SPEC.md](SPEC.md) — language specification and design
+- [SPEC.md](SPEC.md) — language specification
 - [ARCHITECTURE.md](ARCHITECTURE.md) — compiler architecture
 - [DECISIONS.md](DECISIONS.md) — recorded decisions
-- [STATUS.md](STATUS.md) — current implementation status
+- [STATUS.md](STATUS.md) — verified implementation status
 - [CHANGELOG.md](CHANGELOG.md) — project changes
 - [LICENSE](LICENSE) — MIT License
 
 ## Phase 1 source backups
 
-- [Initial lexer/parser snapshot](backups/phase1-source/README.md)
-- [Match-pattern parser snapshot](backups/phase1-match-source/README.md)
-- [Parallel-expression patch](backups/phase1-parallel-expression/README.md)
-- [Parallel-for patch](backups/phase1-parallel-for/README.md)
-- [Named-scope statement patch](backups/phase1-scope/README.md)
-- [Unsafe-block expression patch](backups/phase1-unsafe-expression/README.md)
-- [Comptime-block expression patch](backups/phase1-comptime-expression/README.md)
-
-`CLAUDE.md` is intentionally excluded from backups.
+The checksummed source snapshots and sequential parser patches remain available under [backups](backups/). CLAUDE.md is intentionally excluded from backups.
