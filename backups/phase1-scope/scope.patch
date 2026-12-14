@@ -1,0 +1,78 @@
+--- a/crates/astra-syntax/src/ast.rs
++++ b/crates/astra-syntax/src/ast.rs
+@@ -100,6 +100,11 @@
+         body: Block,
+         span: Span,
+     },
++    Scope {
++        name: String,
++        body: Block,
++        span: Span,
++    },
+     Expression { value: Expr, span: Span },
+ }
+ 
+--- a/crates/astra-syntax/src/parser.rs
++++ b/crates/astra-syntax/src/parser.rs
+@@ -469,6 +469,15 @@
+                 body,
+             }));
+         }
++        if self.eat_keyword(Keyword::Scope).is_some() {
++            let (name, _) = self.expect_identifier("expected a scope name after `scope`")?;
++            let body = self.parse_block()?;
++            return Some(ParsedStatement::Statement(Statement::Scope {
++                name,
++                span: Span::new(start, body.span.end),
++                body,
++            }));
++        }
+ 
+         let target = self.parse_expression(0)?;
+         self.skip_inline_trivia();
+@@ -1420,6 +1429,42 @@
+     }
+ 
+     #[test]
++    fn parses_scope_statement_with_named_handle() {
++        let result = no_errors(
++            "fn main() {
+  scope workers {
+    let count = 1
+    workers.close()
+  }
+}",
++        );
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Statement::Scope { name, body, .. }) = function.body.statements.first() else {
++            panic!("expected scope statement")
++        };
++        assert_eq!(name, "workers");
++        assert_eq!(body.statements.len(), 1);
++        assert!(matches!(body.tail.as_deref(), Some(Expr::Call { .. })));
++    }
++
++    #[test]
++    fn parses_nested_scope_statements() {
++        let result = no_errors(
++            "fn main() { scope parent { scope child { parent.close() } } }",
++        );
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Statement::Scope { name, body, .. }) = function.body.statements.first() else {
++            panic!("expected outer scope")
++        };
++        assert_eq!(name, "parent");
++        let Some(Statement::Scope { name, .. }) = body.statements.first() else {
++            panic!("expected nested scope")
++        };
++        assert_eq!(name, "child");
++    }
++
++    #[test]
++    fn reports_missing_scope_name() {
++        let result = parse("fn main() { scope { } }");
++        assert!(!result.diagnostics.is_empty());
++    }
++
++    #[test]
+     fn parses_parallel_task_tuple_with_optional_limit() {
