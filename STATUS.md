@@ -1,8 +1,8 @@
 # Astra Project Status
 
-**Current phase:** Phase 1 — lexer, parser, and match-pattern foundations (unverified)
+**Current phase:** Phase 1 — lexer, parser, match-pattern, and parallel-expression foundations (unverified)
 **Phase 0 approval:** Approved by the project owner on 2026-12-14
-**Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, and match-pattern parsing have been authored; compilation and tests have not been run.
+**Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, match patterns, and tuple-producing parallel expressions have been authored; compilation and tests have not been run.
 **GitHub backup:** Phase 0 documents are backed up in `ram1234598766-dotcom/Astra-Programming-Lang`; `CLAUDE.md` is intentionally excluded.
 
 ## Phase 0
@@ -30,9 +30,12 @@
 - [x] Add parser recovery for malformed statements and a diagnostic for chained comparison/equality operators.
 - [x] Add `match` expressions with enum-variant, binding, literal, tuple, and wildcard patterns; optional `if` guards; and newline-separated arms.
 - [x] Add negative integer and float literal patterns.
-- [ ] Back up this match-pattern work slice to GitHub before beginning the next slice.
+- [x] Parse `parallel { ... }` task tuples with optional `parallel(limit: N) { ... }`, comma- or newline-separated tasks, and an empty-block diagnostic.
+- [x] Add three parser tests for bounded, newline-separated, and empty parallel expressions.
+- [x] Back up the match-pattern snapshot to GitHub and verify all eight archive parts.
+- [x] Push the parallel-expression parser patch to GitHub and verify it applies cleanly to the match-pattern snapshot.
 - [ ] Run `cargo test --workspace` and `cargo fmt --check` — blocked because Rust and Cargo are absent in this container.
-- [ ] Complete remaining grammar forms (`parallel`, `scope`, `comptime`, `unsafe`, parenthesized lambdas, and remaining module declarations).
+- [ ] Complete remaining grammar forms (`parallel for`, `scope`, `comptime`, `unsafe`, parenthesized lambdas, and remaining module declarations).
 - [ ] Implement the canonical formatter and its idempotence tests.
 - [ ] Reach the Phase 1 gate: examples parse, 50+ malformed programs yield clear diagnostics, fuzzing finds no crashes, and formatting is idempotent.
 
@@ -57,11 +60,11 @@ An attempt to reach `static.rust-lang.org` failed because DNS resolution is unav
 
 ## Current limitations
 
-- The Rust code is **not verified**. No claim is made that it compiles or passes tests.
+- The Rust code is **not verified**. The 37 tests are authored but have not been executed; no claim is made that the code compiles or passes tests.
 - The initial parser and AST foundation are authored, but the parser does not yet cover the complete EBNF grammar.
 - The canonical formatter and fuzzing harness are not implemented yet.
 - No code from Phase 1 has been compiled, run, merged, or represented as release-ready.
-- The project owner requested that each completed work slice be backed up to GitHub before the next slice begins. The Phase 1 sources will be pushed as an explicitly unverified work-in-progress snapshot until Rust tests can run.
+- The project owner requested that each completed work slice be backed up to GitHub before the next slice begins. Each completed Phase 1 slice is being backed up before proceeding. The main source snapshot and incremental parallel-expression patch are explicitly unverified work in progress until Rust tests can run.
 
 ## Rule
 
