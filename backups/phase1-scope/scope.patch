@@ -76,3 +76,5 @@
 +
 +    #[test]
      fn parses_parallel_task_tuple_with_optional_limit() {
+        let result = no_errors(
+            "fn load(id: Int) { parallel(limit: 4) { fetch_user(id), fetch_orders(id) } }",
