@@ -14,9 +14,14 @@ cat astra-phase1-source-wip.tar.xz.b64.part01 \
     astra-phase1-source-wip.tar.xz.b64.part07 > archive.b64
 
 base64 --decode archive.b64 > astra-phase1-source-wip.tar.xz
+sha256sum astra-phase1-source-wip.tar.xz
 tar -xJf astra-phase1-source-wip.tar.xz
 ```
 
-The archive contains the Phase 1 Rust workspace source (syntax lexer/parser/AST and diagnostics). It excludes `CLAUDE.md`.
+Expected SHA-256:
 
-**Verification status:** source-authored static smoke checks only. Rust compilation and tests were not run because Rust/Cargo are unavailable in the authoring container.
+`51f878481504765e2c40e7a02dec105982f4d4d85ae3a36727e0fbbb8b7df1ae`
+
+The archive contains the Phase 1 Rust workspace source: the syntax lexer, AST, initial parser and diagnostics. It excludes `CLAUDE.md`.
+
+**Verification status:** the authoring container passed static checks and archive integrity checks, but Rust compilation and tests were not run because Rust/Cargo are unavailable there.
