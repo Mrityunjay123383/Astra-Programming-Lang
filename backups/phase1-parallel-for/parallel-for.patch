@@ -1,0 +1,150 @@
+--- a/crates/astra-syntax/src/ast.rs
++++ b/crates/astra-syntax/src/ast.rs
+@@ -241,6 +241,13 @@
+         tasks: Vec<Expr>,
+         span: Span,
+     },
++    ParallelFor {
++        limit: Option<Box<Expr>>,
++        binding: String,
++        iterable: Box<Expr>,
++        body: Block,
++        span: Span,
++    },
+     Block(Block),
+ }
+ 
+@@ -268,7 +275,8 @@
+             | Self::Lambda { span, .. }
+             | Self::If { span, .. }
+             | Self::Match { span, .. }
+-            | Self::Parallel { span, .. } => *span,
++            | Self::Parallel { span, .. }
++            | Self::ParallelFor { span, .. } => *span,
+             Self::Block(block) => block.span,
+         }
+     }
+--- a/crates/astra-syntax/src/parser.rs
++++ b/crates/astra-syntax/src/parser.rs
+@@ -104,7 +104,7 @@
+     }
+ 
+     fn parse_function(&mut self, is_public: bool) -> Option<Function> {
+-        let start = self.expect_keyword(Keyword::Fn)?.span.start;
++        let start = self.expect_keyword(Keyword::Fn, "expected `fn` to start a function declaration")?.span.start;
+         let (name, _) = self.expect_identifier("expected a function name")?;
+         let generics = self.parse_generic_parameters();
+         self.expect_punct(Punct::LParen, "expected `(` after function name")?;
+@@ -161,7 +161,7 @@
+     }
+ 
+     fn parse_constant(&mut self) -> Option<Constant> {
+-        let start = self.expect_keyword(Keyword::Const)?.span.start;
++        let start = self.expect_keyword(Keyword::Const, "expected `const` to start a constant declaration")?.span.start;
+         let (name, name_span) = self.expect_identifier("expected a constant name")?;
+         let annotation = if self.eat_punct(Punct::Colon).is_some() {
+             Some(self.parse_type()?)
+@@ -179,7 +179,7 @@
+     }
+ 
+     fn parse_test(&mut self) -> Option<TestDecl> {
+-        let start = self.expect_keyword(Keyword::Test)?.span.start;
++        let start = self.expect_keyword(Keyword::Test, "expected `test` to start a test declaration")?.span.start;
+         let label = match self.bump_kind()? {
+             TokenKind::StringLiteral { lexeme, .. } => {
+                 // Keep the full quoted spelling in the AST; decoding is a later pass.
+@@ -338,7 +338,7 @@
+         };
+ 
+         let optional = if self.eat_punct(Punct::Pipe).is_some() {
+-            self.expect_keyword(Keyword::None)?;
++            self.expect_keyword(Keyword::None, "expected `none` after `|` in an optional type")?;
+             true
+         } else {
+             false
+@@ -802,7 +802,7 @@
+     }
+ 
+     fn parse_match_expression(&mut self) -> Option<Expr> {
+-        let start = self.expect_keyword(Keyword::Match)?.span.start;
++        let start = self.expect_keyword(Keyword::Match, "expected `match` to start a match expression")?.span.start;
+         let subject = self.parse_expression(0)?;
+         self.expect_punct(Punct::LBrace, "expected `{` after match subject")?;
+         let mut arms = Vec::new();
+@@ -848,7 +848,7 @@
+     }
+ 
+     fn parse_parallel_expression(&mut self) -> Option<Expr> {
+-        let start = self.expect_keyword(Keyword::Parallel)?.span.start;
++        let start = self.expect_keyword(Keyword::Parallel, "expected `parallel` to start a parallel expression")?.span.start;
+         let limit = if self.eat_punct(Punct::LParen).is_some() {
+             self.skip_all_trivia();
+             let (name, name_span) = self.expect_identifier("expected `limit` in parallel options")?;
+@@ -868,7 +868,23 @@
+             None
+         };
+ 
+-        self.expect_punct(Punct::LBrace, "expected `{` after `parallel` options")?;
++        if self.at_keyword(Keyword::For) {
++            self.bump()?;
++            let (binding, _) = self.expect_identifier("expected a loop binding after `parallel for`")?;
++            self.expect_keyword(Keyword::In, "expected `in` after parallel loop binding")?;
++            let iterable = Box::new(self.parse_expression(0)?);
++            let body = self.parse_block()?;
++            let span = Span::new(start, body.span.end);
++            return Some(Expr::ParallelFor {
++                limit,
++                binding,
++                iterable,
++                body,
++                span,
++            });
++        }
++
++        self.expect_punct(Punct::LBrace, "expected `{` or `for` after `parallel` options")?;
+         let mut tasks = Vec::new();
+         loop {
+             self.skip_all_trivia();
+@@ -1005,7 +1021,7 @@
+     }
+ 
+     fn parse_if_expression(&mut self) -> Option<Expr> {
+-        let start = self.expect_keyword(Keyword::If)?.span.start;
++        let start = self.expect_keyword(Keyword::If, "expected `if` to start a conditional expression")?.span.start;
+         let condition = self.parse_expression(0)?;
+         let then_block = self.parse_block()?;
+         self.skip_all_trivia();
+@@ -1432,6 +1448,33 @@
+     }
+ 
+     #[test]
++    fn parses_bounded_parallel_for_expression() {
++        let result = no_errors(
++            "fn fetch_all(urls: Int) { parallel(limit: 8) for url in urls { url } }",
++        );
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Expr::ParallelFor { limit, binding, iterable, body, .. }) = function.body.tail.as_deref() else {
++            panic!("expected parallel-for expression")
++        };
++        assert!(matches!(limit.as_deref(), Some(Expr::Integer { value, .. }) if value == "8"));
++        assert_eq!(binding, "url");
++        assert!(matches!(iterable.as_ref(), Expr::Name { value, .. } if value == "urls"));
++        assert!(matches!(body.tail.as_deref(), Some(Expr::Name { value, .. }) if value == "url"));
++    }
++
++    #[test]
++    fn parses_unbounded_parallel_for_expression() {
++        let result = no_errors("fn double_all(items: Int) { parallel for item in items { item * 2 } }");
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Expr::ParallelFor { limit, binding, body, .. }) = function.body.tail.as_deref() else {
++            panic!("expected parallel-for expression")
++        };
++        assert!(limit.is_none());
++        assert_eq!(binding, "item");
++        assert!(matches!(body.tail.as_deref(), Some(Expr::Binary { .. })));
++    }
++
++    #[test]
+     fn reports_empty_parallel_expression() {
+         let result = parse("fn f() { parallel { } }");
+         assert!(result.diagnostics.iter().any(|diagnostic| diagnostic.code == "E0113"));
