@@ -1,0 +1,61 @@
+--- a/crates/astra-syntax/src/ast.rs
++++ b/crates/astra-syntax/src/ast.rs
+@@ -253,6 +253,7 @@
+         body: Block,
+         span: Span,
+     },
++    Unsafe { body: Block, span: Span },
+     Block(Block),
+ }
+ 
+@@ -281,7 +282,8 @@
+             | Self::If { span, .. }
+             | Self::Match { span, .. }
+             | Self::Parallel { span, .. }
+-            | Self::ParallelFor { span, .. } => *span,
++            | Self::ParallelFor { span, .. }
++            | Self::Unsafe { span, .. } => *span,
+             Self::Block(block) => block.span,
+         }
+     }
+--- a/crates/astra-syntax/src/parser.rs
++++ b/crates/astra-syntax/src/parser.rs
+@@ -607,6 +607,15 @@
+         if self.at_keyword(Keyword::Parallel) {
+             return self.parse_parallel_expression();
+         }
++        if self.at_keyword(Keyword::Unsafe) {
++            let start = self.expect_keyword(
++                Keyword::Unsafe,
++                "expected `unsafe` to start an unsafe block expression",
++            )?.span.start;
++            let body = self.parse_block()?;
++            let span = Span::new(start, body.span.end);
++            return Some(Expr::Unsafe { body, span });
++        }
+         if self.at_punct(Punct::LBrace) {
+             return self.parse_block().map(Expr::Block);
+         }
+@@ -1429,6 +1438,22 @@
+     }
+ 
+     #[test]
++    fn parses_unsafe_block_expression() {
++        let result = no_errors("fn call_native() { unsafe { c_function() } }");
++        let Item::Function(function) = &result.module.items[0] else { panic!("expected function") };
++        let Some(Expr::Unsafe { body, .. }) = function.body.tail.as_deref() else {
++            panic!("expected unsafe block expression")
++        };
++        assert!(matches!(body.tail.as_deref(), Some(Expr::Call { .. })));
++    }
++
++    #[test]
++    fn reports_missing_unsafe_block() {
++        let result = parse("fn call_native() { unsafe 42 }");
++        assert!(!result.diagnostics.is_empty());
++    }
++
++    #[test]
+     fn parses_scope_statement_with_named_handle() {
+         let result = no_errors(
+             "fn main() {\n  scope workers {\n    let count = 1\n    workers.close()\n  }\n}",
