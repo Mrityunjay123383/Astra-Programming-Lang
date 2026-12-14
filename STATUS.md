@@ -1,45 +1,44 @@
 # Astra Project Status
 
-**Current phase:** Phase 0 — specification and architecture review  
-**Implementation status:** No compiler code written  
-**Approval status:** Awaiting owner approval
+**Current phase:** Phase 1 — lexer and parser foundations  
+**Phase 0 approval:** Approved by project owner  
+**Implementation status:** Lexer, AST and initial parser foundations authored  
+**Verification status:** Not compiled; Rust tests not executed  
+**GitHub backup:** Phase 1 source archive committed under `backups/phase1-source/`
 
-## Phase 0 deliverables
+## Phase 1 work authored
 
-- [x] Read the complete Astra Master Build Prompt.
-- [x] Inspect the available execution environment.
-- [x] Draft `SPEC.md` with grammar, type rules, and Phase 0 design recommendations.
-- [x] Draft `ARCHITECTURE.md` with crate boundaries, pipeline, runtime, toolchain, and phase gates.
-- [x] Record the required maintenance documents.
-- [ ] Owner reviews and approves the specification and architecture.
+- [x] Cargo workspace scaffold for `astra-syntax` and `astra-diagnostics`.
+- [x] Structured source spans and diagnostic rendering foundation.
+- [x] Lexer for Astra keywords, identifiers, numeric literals, operators, strings, comments, whitespace and newline trivia.
+- [x] Initial AST for modules, declarations, statements, types and expressions.
+- [x] Recursive-descent parser foundation with Pratt expression parsing.
+- [x] Initial parser coverage for functions, constants, tests, blocks, core statements, type syntax, and common expressions.
+- [x] Basic parser error recovery and non-associative comparison/equality diagnostic.
+- [x] Embedded Rust test inventory authored: 14 lexer tests, 13 parser tests, 4 diagnostics tests (31 total).
+- [x] Phase 1 source backup pushed to GitHub.
 
-## Environment check
+## Verification and limitations
 
-Checked in the available Linux x86-64 container on 2026-12-13. This is not an inspection of the owner's Windows desktop.
+The authoring container does not have `rustc`, `cargo` or `rustfmt`, and outbound DNS prevents installing them. Therefore **none of the Rust tests have been executed and compilation is unverified**.
 
-| Tool | Result |
-|---|---|
-| Rust `rustc` | Missing |
-| Cargo | Missing |
-| rustup | Missing |
-| `llvm-config` | Missing |
-| Clang | Present, version 17.0.0 |
-| `llc` | Missing |
-| `lli` | Missing |
-| `wasm-ld` | Present, version 17.0.0 |
-| LLD / `ld.lld` | Present, version 17.0.0 |
-| GNU `ld` | Present, version 2.44 |
-| Git | Present, version 2.47.3 |
-| CMake | Present, version 3.31.6 |
-| Ninja | Present, version 1.12.1 |
-| Python | Present, version 3.13.5 |
+Static checks completed:
+- Root and crate Cargo manifests parse as TOML.
+- Rust source delimiter smoke checks pass.
+- ZIP/archive integrity checks pass for the downloadable WIP snapshot.
+- GitHub backup parts were fetched back and their combined base64 length is 20,428 characters.
 
-The available Clang/LLD 17 toolchain is not the proposed LLVM 23.1.x development toolchain. Do not use this container state as evidence that Astra can compile.
+These static checks are not a substitute for `cargo test` or `cargo check`.
 
-## Phase 0 risks to settle
+## Remaining Phase 1 work
 
-See `SPEC.md` §21 and `ARCHITECTURE.md` §14. Most notably: browser suspension lowering, `Shared` cycle collection, cross-task value transfer, interpreter C FFI, and explicit `dyn Trait` syntax.
+- Install the approved Rust toolchain and run `cargo fmt --check`, `cargo check`, and `cargo test`.
+- Fix any compiler/test failures; do not weaken tests.
+- Complete remaining grammar constructs and parser coverage, including `match`, patterns, `parallel`, `scope`, `comptime`, `unsafe`, parenthesized lambdas and remaining declaration forms.
+- Implement the lossless formatter and idempotence tests.
+- Add malformed-input regression tests and lexer/parser fuzzing.
+- Meet the Phase 1 acceptance gate before beginning Phase 2.
 
-## Rule
+## Backup policy
 
-Do not write compiler implementation code until the owner replies **approved** to the Phase 0 documents.
+Each completed work slice is pushed to GitHub before the next slice begins. `CLAUDE.md` is excluded from backups.
