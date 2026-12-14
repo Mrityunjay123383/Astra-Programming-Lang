@@ -1,44 +1,68 @@
 # Astra Project Status
 
-**Current phase:** Phase 1 — lexer and parser foundations  
-**Phase 0 approval:** Approved by project owner  
-**Implementation status:** Lexer, AST and initial parser foundations authored  
-**Verification status:** Not compiled; Rust tests not executed  
-**GitHub backup:** Phase 1 source archive committed under `backups/phase1-source/`
+**Current phase:** Phase 1 — lexer, parser, and match-pattern foundations (unverified)
+**Phase 0 approval:** Approved by the project owner on 2026-12-14
+**Implementation status:** Lexer, structured diagnostics, AST nodes, Pratt parser foundations, and match-pattern parsing have been authored; compilation and tests have not been run.
+**GitHub backup:** Phase 0 documents are backed up in `ram1234598766-dotcom/Astra-Programming-Lang`; `CLAUDE.md` is intentionally excluded.
 
-## Phase 1 work authored
+## Phase 0
 
-- [x] Cargo workspace scaffold for `astra-syntax` and `astra-diagnostics`.
-- [x] Structured source spans and diagnostic rendering foundation.
-- [x] Lexer for Astra keywords, identifiers, numeric literals, operators, strings, comments, whitespace and newline trivia.
-- [x] Initial AST for modules, declarations, statements, types and expressions.
-- [x] Recursive-descent parser foundation with Pratt expression parsing.
-- [x] Initial parser coverage for functions, constants, tests, blocks, core statements, type syntax, and common expressions.
-- [x] Basic parser error recovery and non-associative comparison/equality diagnostic.
-- [x] Embedded Rust test inventory authored: 14 lexer tests, 13 parser tests, 4 diagnostics tests (31 total).
-- [x] Phase 1 source backup pushed to GitHub.
+- [x] Read the complete Astra Master Build Prompt.
+- [x] Inspect the available execution environment.
+- [x] Draft `SPEC.md` with grammar, type rules, and Phase 0 design recommendations.
+- [x] Draft `ARCHITECTURE.md` with crate boundaries, pipeline, runtime, toolchain, and phase gates.
+- [x] Record the required maintenance documents.
+- [x] Owner approved the Phase 0 specification and architecture on 2026-12-14.
+- [x] Back up `SPEC.md`, `ARCHITECTURE.md`, `DECISIONS.md`, and `STATUS.md` to GitHub; do not upload `CLAUDE.md`.
 
-## Verification and limitations
+## Phase 1 progress
 
-The authoring container does not have `rustc`, `cargo` or `rustfmt`, and outbound DNS prevents installing them. Therefore **none of the Rust tests have been executed and compilation is unverified**.
+- [x] Establish the Cargo workspace and syntax/diagnostics crate boundaries.
+- [x] Implement a UTF-8-safe lexer with byte spans.
+- [x] Recognize Astra 0.1 keywords, ASCII identifiers, integer and decimal-float forms, punctuation/operators, and quoted/raw/multiline strings.
+- [x] Retain whitespace, newlines, regular comments, and documentation comments as trivia.
+- [x] Add focused lexer tests for tokens, spans, malformed numbers, strings, comments, operators, Unicode, empty input, and repeated lexing.
+- [x] Correct diagnostic underline width to use Unicode scalar columns rather than UTF-8 byte length.
+- [x] Add typed AST views while retaining the original lexer token/trivia stream.
+- [x] Add recursive-descent parsing for function, constant, and test declarations; function parameters, generic bounds, return types, and capability clauses.
+- [x] Add block parsing for bindings, return/fail, break/continue, assert/defer, for/while, assignment, and expression/tail statements.
+- [x] Add Pratt expressions for unary/binary operators, precedence, calls, members, indexing, propagation, identifier lambdas, if/else, lists, maps, tuples, and block expressions.
+- [x] Add parser recovery for malformed statements and a diagnostic for chained comparison/equality operators.
+- [x] Add `match` expressions with enum-variant, binding, literal, tuple, and wildcard patterns; optional `if` guards; and newline-separated arms.
+- [x] Add negative integer and float literal patterns.
+- [ ] Back up this match-pattern work slice to GitHub before beginning the next slice.
+- [ ] Run `cargo test --workspace` and `cargo fmt --check` — blocked because Rust and Cargo are absent in this container.
+- [ ] Complete remaining grammar forms (`parallel`, `scope`, `comptime`, `unsafe`, parenthesized lambdas, and remaining module declarations).
+- [ ] Implement the canonical formatter and its idempotence tests.
+- [ ] Reach the Phase 1 gate: examples parse, 50+ malformed programs yield clear diagnostics, fuzzing finds no crashes, and formatting is idempotent.
 
-Static checks completed:
-- Root and crate Cargo manifests parse as TOML.
-- Rust source delimiter smoke checks pass.
-- ZIP/archive integrity checks pass for the downloadable WIP snapshot.
-- GitHub backup parts were fetched back and their combined base64 length is 20,428 characters.
+## Environment check
 
-These static checks are not a substitute for `cargo test` or `cargo check`.
+Checked in the available Linux x86-64 container on 2026-12-14. This is not an inspection of the owner's Windows desktop.
 
-## Remaining Phase 1 work
+| Tool | Result |
+|---|---|
+| Rust `rustc` | Missing |
+| Cargo | Missing |
+| rustup | Missing |
+| `rustfmt` | Missing |
+| `llvm-config` | Missing |
+| Clang | Present |
+| `llc` | Missing |
+| `lli` | Missing |
+| `wasm-ld` | Present |
+| Git | Present, version 2.47.3 |
 
-- Install the approved Rust toolchain and run `cargo fmt --check`, `cargo check`, and `cargo test`.
-- Fix any compiler/test failures; do not weaken tests.
-- Complete remaining grammar constructs and parser coverage, including `match`, patterns, `parallel`, `scope`, `comptime`, `unsafe`, parenthesized lambdas and remaining declaration forms.
-- Implement the lossless formatter and idempotence tests.
-- Add malformed-input regression tests and lexer/parser fuzzing.
-- Meet the Phase 1 acceptance gate before beginning Phase 2.
+An attempt to reach `static.rust-lang.org` failed because DNS resolution is unavailable in this container. No installation was performed. The existing Clang/LLD 17 tools are not a substitute for the approved LLVM 23 backend toolchain.
 
-## Backup policy
+## Current limitations
 
-Each completed work slice is pushed to GitHub before the next slice begins. `CLAUDE.md` is excluded from backups.
+- The Rust code is **not verified**. No claim is made that it compiles or passes tests.
+- The initial parser and AST foundation are authored, but the parser does not yet cover the complete EBNF grammar.
+- The canonical formatter and fuzzing harness are not implemented yet.
+- No code from Phase 1 has been compiled, run, merged, or represented as release-ready.
+- The project owner requested that each completed work slice be backed up to GitHub before the next slice begins. The Phase 1 sources will be pushed as an explicitly unverified work-in-progress snapshot until Rust tests can run.
+
+## Rule
+
+Do not proceed to Phase 2 until the entire Phase 1 gate has been implemented and verified, with real command output, and the project owner has reviewed the Phase 1 report.
