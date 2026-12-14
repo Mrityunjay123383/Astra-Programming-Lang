@@ -75,7 +75,7 @@ The parallel, parallel-for, scope, unsafe, and comptime nodes are syntax-only. T
 - [x] MIT license retained.
 - [x] Phase 1 source workspace committed and pushed from the local clone.
 - [x] Commit and push the locally verified source and documentation updates to main (commits 73a9361 and 92d9f48).
-- [ ] Confirm the GitHub Actions bootstrap workflow completes; its earlier run was still queued without a hosted runner.
+- [ ] Confirm the GitHub Actions bootstrap workflow completes; manual run 49325319425 on main commit 383ab07 is still queued with no hosted runner assigned.
 - [ ] Publish release archives and test installers on Linux, Windows, macOS Apple Silicon, and macOS Intel.
 
 The local Windows results above are real command output from the connected device. They are separate from GitHub-hosted CI; no claim is made that the queued Actions run passed.
