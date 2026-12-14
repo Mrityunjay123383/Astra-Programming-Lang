@@ -73,8 +73,8 @@ The parallel, parallel-for, scope, unsafe, and comptime nodes are syntax-only. T
 
 - [x] Existing public repository retained: ram1234598766-dotcom/Astra-Programming-Lang.
 - [x] MIT license retained.
-- [x] Phase 1 source workspace now staged in the local clone for a verified commit.
-- [ ] Commit and push the locally verified source and documentation updates to main.
+- [x] Phase 1 source workspace committed and pushed from the local clone.
+- [x] Commit and push the locally verified source and documentation updates to main (commits 73a9361 and 92d9f48).
 - [ ] Confirm the GitHub Actions bootstrap workflow completes; its earlier run was still queued without a hosted runner.
 - [ ] Publish release archives and test installers on Linux, Windows, macOS Apple Silicon, and macOS Intel.
 
