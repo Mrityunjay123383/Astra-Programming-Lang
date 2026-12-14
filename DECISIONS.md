@@ -14,3 +14,4 @@
 | D008 | Package majors | Permit multiple major versions under explicit aliases; one resolved version per major identity. | Reduces dependency conflicts without silently mixing types. | Proposed |
 | D009 | Parser representation | Lossless token/trivia representation plus typed AST views. | Needed for formatter and LSP; plain AST loses comments/formatting. | Proposed |
 | D010 | Error model | Built-in `Error`, explicit `T!`, `?` propagation; panic remains separate. | Separates expected failures from programmer errors. | Proposed |
+| D011 | Public repository and license | Keep the existing public repository `ram1234598766-dotcom/Astra-Programming-Lang` and publish under the MIT License. | Preserves the existing repository and enables broad reuse with attribution and license notice. | Approved by project owner 2026-12-14 |
